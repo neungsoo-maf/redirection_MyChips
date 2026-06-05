@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>앱 다운로드로 이동 중...</title>
+    <script>
+        window.onload = function() {
+            // 사용자의 기기 정보(User Agent) 확인
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // 각각의 스토어 링크 설정 (본인의 앱 링크로 수정하세요)
+            var androidUrl = "https://go.myappfree.com/?cid=2613896&pid=1";
+            var iosUrl = "https://go.myappfree.com/?cid=2613897&pid=1";
+            var desktopUrl = "https://naver.com"; // PC로 접속했을 때 이동할 페이지
+
+            // 기기별 리다이렉트 분기 처리
+            if (/android/i.test(userAgent)) {
+                // 안드로이드 기기일 때
+                window.location.href = androidUrl;
+            } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                // iOS 기기일 때
+                window.location.href = iosUrl;
+            } else {
+                // PC나 기타 기기일 때
+                window.location.href = desktopUrl;
+            }
+        };
+    </script>
+</head>
+<body>
+    <p style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+        스토어로 이동 중입니다. 잠시만 기다려주세요...
+    </p>
+</body>
+</html>
